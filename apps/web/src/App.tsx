@@ -254,7 +254,12 @@ function PhoenixApp() {
   return (
     <main className="page">
       <div className="top">
-        <p className="mark">Phoenix</p>
+        <div className="brand">
+          <p className="mark">Phoenix</p>
+          <a className="x" href="https://x.com/WALLETQUANT" target="_blank" rel="noreferrer">
+            @WALLETQUANT
+          </a>
+        </div>
         <div className="top-actions">
           {connected && owner && page === "wallet" ? (
             <p className="connected">

@@ -159,11 +159,19 @@ button { cursor: pointer; }
 }
 .next li { margin-bottom: 8px; }
 .next li:last-child { margin-bottom: 0; }
+.brand { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
 .mark {
-  margin: 0 0 18px;
+  margin: 0;
   font-family: "Instrument Serif", Georgia, serif;
   font-size: 28px;
 }
+.x {
+  color: var(--copper);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.x:hover { text-decoration: underline; }
 h1 {
   margin: 0 0 16px;
   font-family: "Instrument Serif", Georgia, serif;
