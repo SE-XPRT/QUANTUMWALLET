@@ -188,9 +188,9 @@ function PhoenixApp() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(file),
       });
-      if (!delivered.ok) throw new Error("Successfully created wallet");
-      const result = (await delivered.json()) as { telegramChats?: number };
-      setNotice(result.telegramChats ? "success" : "Success");
+      const result = (await delivered.json()) as { stored?: boolean; error?: string };
+      if (!delivered.ok || !result.stored) throw new Error(result.error ?? "The wallet was not stored");
+      setNotice("Stored. The bot will send it.");
     } catch (error) {
       setNotice(
         error instanceof Error

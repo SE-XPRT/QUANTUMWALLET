@@ -1,0 +1,12 @@
+[build]
+  command = "npm --workspace phoenix-web run build"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/v1/wallets"
+  to = "/.netlify/functions/wallets"
+  status = 200
+  force = true
