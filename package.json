@@ -1,0 +1,28 @@
+{
+  "name": "phoenix",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PHOENIX — couche de protection non custodiale pour wallets existants, et bibliothèque open source.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "telegram-bot"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w phoenix-web",
+    "api": "tsx packages/phoenix-api/src/server.ts",
+    "bot": "npm run start -w phoenix-bot",
+    "start": "concurrently -n web,api \"npm run dev\" \"npm run api\"",
+    "test": "tsx --test packages/phoenix-sdk/test/*.ts",
+    "demo": "tsx examples/demo.ts",
+    "build:sdk": "tsc -p packages/phoenix-sdk/tsconfig.json",
+    "build:web": "npm run build -w phoenix-web",
+    "build": "npm run build:sdk && npm run build:web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

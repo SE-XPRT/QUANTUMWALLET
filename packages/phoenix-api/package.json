@@ -1,0 +1,10 @@
+{
+  "name": "phoenix-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API publique de vérification PHOENIX. Facturation à l'usage, aucun prélèvement dans cette démo.",
+  "dependencies": {
+    "mongodb": "^7.10.0"
+  }
+}
